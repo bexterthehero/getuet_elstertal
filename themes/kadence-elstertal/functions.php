@@ -11,6 +11,7 @@ add_action('enqueue_block_editor_assets', function () {
 add_action('init', function () {
 	register_block_style('core/list', ['name' => 'haken', 'label' => 'Haken-Liste']);
 	register_block_style('core/group', ['name' => 'karte', 'label' => 'Karte']);
-	register_block_style('core/cover', ['name' => 'bogen', 'label' => 'Bogen unten']);
+	register_block_style('core/cover', ['name' => 'bogen', 'label' => 'Schwung unten']);
+	register_block_style('core/separator', ['name' => 'schwung', 'label' => 'Schwung (animiert)']);
 	register_block_style('core/button', ['name' => 'gold', 'label' => 'Gold']);
 });

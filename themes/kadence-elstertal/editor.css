@@ -1,2 +1,5 @@
 @import url("style.css");
 .editor-styles-wrapper { background: #ebe9e4; font-family: "PT Serif", Georgia, serif; }
+
+/* Schwung-Trenner im Editor (statische Vorschau) */
+hr.wp-block-separator.is-style-schwung { border: 0 !important; height: 110px; width: 100%; max-width: none !important; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 130' preserveAspectRatio='none' fill='none' stroke='%23b8975a'%3E%3Cpath vector-effect='non-scaling-stroke' stroke-width='1' opacity='.45' d='M0 33C90 63 200 89 340 97C560 109 760 67 960 31C1140 -1 1300 13 1440 63'/%3E%3Cpath vector-effect='non-scaling-stroke' stroke-width='1.6' d='M0 45C90 75 200 101 340 109C560 121 760 79 960 43C1140 11 1300 25 1440 75'/%3E%3Cpath vector-effect='non-scaling-stroke' stroke-width='1' opacity='.45' d='M0 57C90 87 200 113 340 121C560 133 760 91 960 55C1140 23 1300 37 1440 87'/%3E%3C/svg%3E") center / 100% 100% no-repeat; opacity: 1; }

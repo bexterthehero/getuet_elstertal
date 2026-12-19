@@ -1,7 +1,7 @@
 /*
 Theme Name: Kadence Gestüt Elstertal
 Template: kadence
-Version: 2.7.0
+Version: 2.8.0
 Description: Kindthema für das Gestüt Elstertal. Warme Naturtöne, Serifenschrift, große Bilder.
 Text Domain: kadence-elstertal
 */
@@ -72,7 +72,7 @@ a { color: var(--ge-gruen); }
 .entry-content .wp-block-image { margin-bottom: 0; }
 
 /* ---------- Titelbild mit Bogen unten (Stil "Bogen unten") ---------- */
-.wp-block-cover.is-style-bogen { border-radius: 0 0 50% 50% / 0 0 70px 70px; overflow: hidden; }
+.wp-block-cover.is-style-bogen { overflow: hidden; }
 .wp-block-cover.is-style-bogen h1 { color: #fff; max-width: 14ch; }
 .wp-block-cover.is-style-bogen p { color: rgba(255,255,255,.92); max-width: 34rem; font-size: 1.15rem; }
 .wp-block-cover .ueberzeile { color: #e6cf9c !important; }
@@ -134,7 +134,6 @@ ul.is-style-haken li::before { content: ""; position: absolute; left: 0; top: .3
 
 @media (max-width: 767px) {
 	body { font-size: 17px; }
-	.wp-block-cover.is-style-bogen { border-radius: 0 0 50% 50% / 0 0 36px 36px; }
 }
 
 /* ---------- Feinschliff ---------- */
@@ -399,50 +398,25 @@ ul.ge-zeitleiste li:nth-child(4) { transition-delay: .8s; } ul.ge-zeitleiste li:
 @media (max-width: 900px) { .ge-galerie > .wp-block-group__inner-container > .ge-bild:nth-child(3) { display: none; } }
 
 /* ================= Version 2.2: eigene Fotos und Videos ================= */
-.ge-video { overflow: hidden; border-radius: 20px; margin: 0 !important; }
-.ge-video video { width: 100%; height: 100%; object-fit: cover; display: block; }
-.ge-hero-video .wp-block-cover__video-background { animation: ge-hero-zoom 14s ease-out both; }
-@keyframes ge-hero-zoom { from { transform: scale(1.12); } to { transform: scale(1); } }
-
-/* Reels: Hochformat-Clips in einer Reihe */
-.ge-thema > .ge-reels { max-width: 1320px !important; }
-.ge-reels > .wp-block-group__inner-container { display: grid !important; grid-template-columns: repeat(5, 1fr); gap: 1.1rem; align-items: start; }
-.ge-reel { margin: 0 !important; }
-.ge-reel > .wp-block-group__inner-container > * { margin: 0 !important; max-width: none !important; }
-.ge-reel .ge-bild { border-radius: 18px; box-shadow: 0 24px 50px rgba(20,33,61,.16); transition: transform .6s cubic-bezier(.2,.7,.2,1), box-shadow .6s ease; }
-.ge-reel:hover .ge-bild { transform: translateY(-8px) scale(1.02); box-shadow: 0 34px 70px rgba(20,33,61,.24); }
-.ge-reel .ge-bild img { aspect-ratio: 9/16; }
-.ge-reel-text { font-family: var(--ge-serif); font-style: italic; font-size: 1.2rem !important; text-align: center; margin-top: .9rem !important; color: var(--ge-text); }
-.ge-reels .ge-reel:nth-child(2) { margin-top: 3.5rem !important; }
-.ge-reels .ge-reel:nth-child(3) { margin-top: 1.2rem !important; }
-.ge-reels .ge-reel:nth-child(4) { margin-top: 4.5rem !important; }
-.ge-reels .ge-reel:nth-child(5) { margin-top: 2rem !important; }
-.ge-js .ge-reel { opacity: 0; transform: translateY(40px); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
-.ge-js .ge-reels.ge-sichtbar .ge-reel { opacity: 1; transform: none; }
-.ge-reels .ge-reel:nth-child(2) { transition-delay: .12s; } .ge-reels .ge-reel:nth-child(3) { transition-delay: .24s; }
-.ge-reels .ge-reel:nth-child(4) { transition-delay: .36s; } .ge-reels .ge-reel:nth-child(5) { transition-delay: .48s; }
-@media (max-width: 900px) {
-	.ge-reels > .wp-block-group__inner-container { display: flex !important; overflow-x: auto; scroll-snap-type: x mandatory; gap: .9rem; padding-bottom: 1rem; }
-	.ge-reel { flex: 0 0 62%; scroll-snap-align: center; margin-top: 0 !important; }
+.ge-reels-bereich { padding: 0 1.5rem; }
+.ge-reels { gap: 1.5rem !important; margin-top: 2rem; max-width: 960px; margin-left: auto !important; margin-right: auto !important; }
+.ge-reels .wp-block-video, .ge-reels .wp-block-image { margin: 0; }
+.ge-reels video { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: var(--ge-radius, 20px); background: #14213d; box-shadow: 0 24px 50px rgba(20,33,61,.18); }
+.ge-reels .ge-quer video { object-fit: contain; }
+.ge-reels .wp-block-image img { border-radius: var(--ge-radius, 20px); box-shadow: 0 24px 50px rgba(20,33,61,.18); }
+.ge-reels figcaption { text-align: center; font-size: .95rem; opacity: .8; margin-top: .8rem; }
+.ge-fotogalerie.wp-block-gallery { gap: 1rem !important; margin: 1.5rem 0 3rem; }
+.ge-fotogalerie.wp-block-gallery.has-nested-images figure.wp-block-image img { border-radius: 14px; aspect-ratio: 3 / 2; object-fit: cover; }
+@media (max-width: 781px) {
+	.ge-reels { display: flex !important; flex-wrap: nowrap !important; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: .5rem; }
+	.ge-reels > .wp-block-column { flex: 0 0 72% !important; scroll-snap-align: center; }
 }
-
-/* ================= Version 2.3: Schwung statt Rundung am Headerbild ================= */
-.wp-block-cover.is-style-bogen {
-	border-radius: 0 !important;
-	--ge-schwung: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 140' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1440V22C1290 92 1130 128 930 104C720 79 560 18 360 34C210 46 90 92 0 132Z'/%3E%3C/svg%3E");
-	-webkit-mask: linear-gradient(#000, #000) top / 100% calc(100% - 139px) no-repeat, var(--ge-schwung) bottom / 100% 140px no-repeat;
-	mask: linear-gradient(#000, #000) top / 100% calc(100% - 139px) no-repeat, var(--ge-schwung) bottom / 100% 140px no-repeat;
-	padding-bottom: 90px !important;
+@media (min-width: 782px) {
+	.ge-fotogalerie.wp-block-gallery.has-nested-images figure.wp-block-image:not(#individual-image) { width: calc(33.333% - .67rem) !important; flex-grow: 0; }
 }
-@media (max-width: 900px) {
-	.wp-block-cover.is-style-bogen {
-		-webkit-mask: linear-gradient(#000, #000) top / 100% calc(100% - 69px) no-repeat, var(--ge-schwung) bottom / 100% 70px no-repeat;
-		mask: linear-gradient(#000, #000) top / 100% calc(100% - 69px) no-repeat, var(--ge-schwung) bottom / 100% 70px no-repeat;
-		padding-bottom: 50px !important;
-	}
-}
+.ge-reels > .wp-block-column:has(.ge-quer) { align-self: center; }
 
-/* ================= Version 2.4: flacher Schwung mit Linien ================= */
+/* ===== Version 2.5: S-Schwung mit Linien ===== */
 .wp-block-cover.is-style-bogen {
 	border-radius: 0 !important;
 	--ge-schwung: url("schwung-maske.svg");
@@ -452,11 +426,11 @@ ul.ge-zeitleiste li:nth-child(4) { transition-delay: .8s; } ul.ge-zeitleiste li:
 }
 .ge-schwung-linien { position: relative; height: 0; width: 100vw; margin-left: calc(50% - 50vw) !important; margin-top: 0 !important; margin-bottom: 0 !important; max-width: none !important; z-index: 2; pointer-events: none; }
 .ge-schwung-linien svg { position: absolute; left: 0; top: -120px; width: 100%; height: 150px; overflow: visible; }
-.ge-schwung-linien path { fill: none; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-dasharray: var(--len, 3000px); stroke-dashoffset: 0; }
+.ge-schwung-linien path { fill: none; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-dasharray: var(--len, none); stroke-dashoffset: 0; }
 .ge-schwung-linien .l1 { stroke: #b8975a; stroke-width: 1.6px; }
 .ge-schwung-linien .l2 { stroke: #b8975a; stroke-width: 1px; opacity: .45; }
 .ge-schwung-linien .l3 { stroke: #fff; stroke-width: 1.2px; opacity: .7; }
-.ge-js .ge-schwung-linien path { stroke-dashoffset: var(--len, 3000px); transition: stroke-dashoffset 2.4s cubic-bezier(.65,0,.35,1); }
+.ge-js .ge-schwung-linien path { stroke-dashoffset: var(--len, 0); transition: stroke-dashoffset 2.4s cubic-bezier(.65,0,.35,1); }
 .ge-js .ge-schwung-linien.ge-an path { stroke-dashoffset: 0; }
 .ge-js .ge-schwung-linien .l2 { transition-delay: .25s; } .ge-js .ge-schwung-linien .l3 { transition-delay: .5s; }
 @media (max-width: 900px) {
@@ -468,38 +442,30 @@ ul.ge-zeitleiste li:nth-child(4) { transition-delay: .8s; } ul.ge-zeitleiste li:
 	.ge-schwung-linien svg { top: -60px; height: 75px; }
 }
 @media (prefers-reduced-motion: reduce) { .ge-js .ge-schwung-linien path { transition: none; stroke-dashoffset: 0; } }
-
-/* ===== Version 2.6: Linien dauerhaft animiert ===== */
-.ge-schwung-linien .l4 { stroke: #d6a84e; stroke-width: 3px; opacity: 0; stroke-dasharray: 140px var(--len, 3000px) !important; animation: ge-glanz 7s cubic-bezier(.45,0,.55,1) 2.8s infinite; filter: drop-shadow(0 0 5px rgba(214,168,78,.8)); }
-@keyframes ge-glanz {
-	0% { stroke-dashoffset: 140px; opacity: 0; }
-	10% { opacity: 1; }
-	85% { opacity: 1; }
-	100% { stroke-dashoffset: calc(-1 * var(--len, 3000px)); opacity: 0; }
-}
-.ge-schwung-linien .l2 { animation: ge-schweben 6s ease-in-out 2.8s infinite alternate; }
-.ge-schwung-linien .l3 { animation: ge-schweben 7.5s ease-in-out 3s infinite alternate-reverse; }
-@keyframes ge-schweben { from { transform: translateY(0); } to { transform: translateY(5px); } }
-@media (prefers-reduced-motion: reduce) { .ge-schwung-linien .l4 { display: none; } .ge-schwung-linien .l2, .ge-schwung-linien .l3 { animation: none; } }
-
 /* ===== Version 2.7: Linien zeichnen sich weich ein und verschwinden wieder ===== */
-.ge-schwung-linien .l4 { display: none !important; }
-.ge-schwung-linien .l1, .ge-schwung-linien .l2, .ge-schwung-linien .l3 {
-	stroke-dasharray: var(--len, 3000px) var(--len, 3000px) !important;
-	stroke-dashoffset: var(--len, 3000px);
-	transition: none !important;
-	animation: ge-kreislauf 10s cubic-bezier(.65,0,.35,1) infinite both !important;
-	transform: none;
-}
-.ge-schwung-linien .l1 { animation-delay: .3s !important; }
-.ge-schwung-linien .l2 { animation-delay: .8s !important; }
-.ge-schwung-linien .l3 { animation-delay: 1.3s !important; }
-@keyframes ge-kreislauf {
-	0%   { stroke-dashoffset: var(--len, 3000px); opacity: 0; }
-	8%   { opacity: 1; }
+.ge-js .ge-schwung-linien.ge-an path { transition: none; animation: ge-zeichnen 10s cubic-bezier(.65,0,.35,1) infinite both; }
+.ge-js .ge-schwung-linien.ge-an .l2 { animation-delay: .35s; }
+.ge-js .ge-schwung-linien.ge-an .l3 { animation-delay: .7s; }
+@keyframes ge-zeichnen {
+	0%   { stroke-dashoffset: var(--len, 2000px); }
 	38%  { stroke-dashoffset: 0; }
-	62%  { stroke-dashoffset: 0; opacity: 1; }
-	92%  { stroke-dashoffset: calc(-1 * var(--len, 3000px)); opacity: 1; }
-	100% { stroke-dashoffset: calc(-1 * var(--len, 3000px)); opacity: 0; }
+	62%  { stroke-dashoffset: 0; }
+	100% { stroke-dashoffset: calc(-1 * var(--len, 2000px)); }
 }
-@media (prefers-reduced-motion: reduce) { .ge-schwung-linien .l1, .ge-schwung-linien .l2, .ge-schwung-linien .l3 { animation: none !important; stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .ge-js .ge-schwung-linien.ge-an path { animation: none; stroke-dashoffset: 0; } }
+#anfahrt, #kontaktformular { scroll-margin-top: 110px; }
+
+/* ===== Version 2.8: Schwung-Trenner (Block "Trenner", Stil "Schwung (animiert)") ===== */
+hr.wp-block-separator.is-style-schwung { border: 0 !important; height: 110px; width: 100%; max-width: none !important; margin: 2rem auto !important; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 130' preserveAspectRatio='none' fill='none' stroke='%23b8975a'%3E%3Cpath vector-effect='non-scaling-stroke' stroke-width='1' opacity='.45' d='M0 33C90 63 200 89 340 97C560 109 760 67 960 31C1140 -1 1300 13 1440 63'/%3E%3Cpath vector-effect='non-scaling-stroke' stroke-width='1.6' d='M0 45C90 75 200 101 340 109C560 121 760 79 960 43C1140 11 1300 25 1440 75'/%3E%3Cpath vector-effect='non-scaling-stroke' stroke-width='1' opacity='.45' d='M0 57C90 87 200 113 340 121C560 133 760 91 960 55C1140 23 1300 37 1440 87'/%3E%3C/svg%3E") center / 100% 100% no-repeat; opacity: 1; }
+.ge-js hr.wp-block-separator.is-style-schwung.ge-ersetzt { display: none; }
+.ge-trenner { position: relative; height: 110px; margin: 2rem 0; pointer-events: none; }
+.ge-trenner.alignfull { width: 100vw; max-width: none; margin-left: calc(50% - 50vw); }
+.ge-trenner svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.ge-trenner path { fill: none; stroke: #b8975a; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-dasharray: var(--len, none); stroke-dashoffset: var(--len, 0); }
+.ge-trenner .t1 { stroke-width: 1.6px; }
+.ge-trenner .t2, .ge-trenner .t3 { stroke-width: 1px; opacity: .45; }
+.ge-trenner.ge-an path { animation: ge-zeichnen 10s cubic-bezier(.65,0,.35,1) infinite both; }
+.ge-trenner.ge-an .t2 { animation-delay: .35s; }
+.ge-trenner.ge-an .t3 { animation-delay: .7s; }
+@media (max-width: 767px) { .ge-trenner, hr.wp-block-separator.is-style-schwung { height: 60px; } }
+@media (prefers-reduced-motion: reduce) { .ge-trenner path { animation: none !important; stroke-dashoffset: 0; } }

@@ -145,16 +145,6 @@
 	window.addEventListener('scroll', function () { ebenenBewegen(); fortschritt(); }, { passive: true });
 	ebenenBewegen(); fortschritt();
 
-
-	/* Eigene Videos: nur abspielen, wenn sie zu sehen sind (spart Akku und Datenvolumen) */
-	var clips = document.querySelectorAll('.ge-video video, .ge-hero-video video');
-	if ('IntersectionObserver' in window) {
-		var io6 = new IntersectionObserver(function (eintraege) { eintraege.forEach(function (e) { var v = e.target; if (e.isIntersecting && !ruhig) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else { v.pause(); } }); }, { threshold: 0.15 });
-		clips.forEach(function (v) { v.muted = true; v.removeAttribute('autoplay'); v.pause(); io6.observe(v); });
-		var io7 = new IntersectionObserver(function (eintraege) { eintraege.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('ge-sichtbar'); io7.unobserve(e.target); } }); }, { threshold: 0.15 });
-		document.querySelectorAll('.ge-reels').forEach(function (el) { io7.observe(el); });
-	}
-
 	/* Fließender Farbwechsel: Der Abschnitt in der Bildschirmmitte bestimmt die Hintergrundfarbe */
 	var themen = Array.prototype.slice.call(document.querySelectorAll('.ge-thema'));
 	function farbe() {
@@ -176,7 +166,7 @@
 	requestAnimationFrame(function () { body.classList.add('ge-geladen'); });
 })();
 
-/* Goldene Linien entlang des Schwungs am Headerbild (Version 2) */
+/* Goldene Linien entlang des Schwungs am Headerbild */
 (function () {
 	var NS = 'http://www.w3.org/2000/svg';
 	function kurve(dy) { return 'M0 ' + (40 + dy) + 'C90 ' + (70 + dy) + ' 200 ' + (96 + dy) + ' 340 ' + (104 + dy) + 'C560 ' + (116 + dy) + ' 760 ' + (74 + dy) + ' 960 ' + (38 + dy) + 'C1140 ' + (6 + dy) + ' 1300 ' + (20 + dy) + ' 1440 ' + (70 + dy); }
@@ -185,12 +175,30 @@
 			if (c.nextElementSibling && c.nextElementSibling.classList.contains('ge-schwung-linien')) return;
 			var d = document.createElement('div'); d.className = 'ge-schwung-linien'; d.setAttribute('aria-hidden', 'true');
 			var s = document.createElementNS(NS, 'svg'); s.setAttribute('viewBox', '0 0 1440 150'); s.setAttribute('preserveAspectRatio', 'none');
-			[['l3', -16], ['l1', 12], ['l2', 24], ['l4', 12]].forEach(function (l) { var p = document.createElementNS(NS, 'path'); p.setAttribute('class', l[0]); p.setAttribute('d', kurve(l[1])); s.appendChild(p); });
-			d.appendChild(s); c.parentNode.insertBefore(d, c.nextSibling);
-			var faktor = (s.getBoundingClientRect().width || 1440) / 1440; s.querySelectorAll('path').forEach(function (p) { p.style.setProperty('--len', Math.ceil(p.getTotalLength() * faktor + 40) + 'px'); });
+			[['l3', -16], ['l1', 12], ['l2', 24]].forEach(function (l) { var p = document.createElementNS(NS, 'path'); p.setAttribute('class', l[0]); p.setAttribute('d', kurve(l[1])); s.appendChild(p); });
+			d.appendChild(s); c.parentNode.insertBefore(d, c.nextSibling); var r = s.getBoundingClientRect(), sx = r.width / 1440, sy = r.height / 150, p1 = s.querySelector('.l1'), L = p1.getTotalLength(), len = 0, alt = null; for (var i = 0; i <= 80; i++) { var pt = p1.getPointAtLength(L * i / 80); if (alt) len += Math.hypot((pt.x - alt.x) * sx, (pt.y - alt.y) * sy); alt = pt; } d.style.setProperty('--len', Math.ceil(len + 12) + 'px');
 			var luecke = d.getBoundingClientRect().top - c.getBoundingClientRect().bottom; if (Math.abs(luecke) > 0.5) d.style.top = (-luecke) + 'px';
-			setTimeout(function () { d.classList.add('ge-an'); }, 400);
+			var an = function () { d.classList.add('ge-an'); }; if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { setTimeout(an, 150); io.disconnect(); } }, { threshold: 0.6 }); io.observe(s); } else { setTimeout(an, 400); }
 		});
 	}
 	if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', linien); else linien();
+})();
+
+/* Schwung-Trenner: Block "Trenner" mit Stil "Schwung (animiert)" */
+(function () {
+	var NS = 'http://www.w3.org/2000/svg';
+	function kurve(dy) { return 'M0 ' + (40 + dy) + 'C90 ' + (70 + dy) + ' 200 ' + (96 + dy) + ' 340 ' + (104 + dy) + 'C560 ' + (116 + dy) + ' 760 ' + (74 + dy) + ' 960 ' + (38 + dy) + 'C1140 ' + (6 + dy) + ' 1300 ' + (20 + dy) + ' 1440 ' + (70 + dy); }
+	function laenge(s, p) { var r = s.getBoundingClientRect(), sx = r.width / 1440, sy = r.height / 130, L = p.getTotalLength(), len = 0, alt = null; for (var i = 0; i <= 80; i++) { var pt = p.getPointAtLength(L * i / 80); if (alt) len += Math.hypot((pt.x - alt.x) * sx, (pt.y - alt.y) * sy); alt = pt; } return Math.ceil(len + 12); }
+	function trenner() {
+		document.querySelectorAll('hr.wp-block-separator.is-style-schwung:not(.ge-ersetzt)').forEach(function (hr) {
+			var d = document.createElement('div'); d.className = 'ge-trenner' + (hr.classList.contains('alignfull') ? ' alignfull' : ''); d.setAttribute('aria-hidden', 'true');
+			var s = document.createElementNS(NS, 'svg'); s.setAttribute('viewBox', '0 0 1440 130'); s.setAttribute('preserveAspectRatio', 'none');
+			[['t2', -7], ['t1', 5], ['t3', 17]].forEach(function (l) { var p = document.createElementNS(NS, 'path'); p.setAttribute('class', l[0]); p.setAttribute('d', kurve(l[1])); s.appendChild(p); });
+			d.appendChild(s); hr.parentNode.insertBefore(d, hr.nextSibling); hr.classList.add('ge-ersetzt');
+			d.style.setProperty('--len', laenge(s, s.querySelector('.t1')) + 'px');
+			var an = function () { d.classList.add('ge-an'); };
+			if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { setTimeout(an, 150); io.disconnect(); } }, { threshold: 0.6 }); io.observe(d); } else { an(); }
+		});
+	}
+	if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', trenner); else trenner();
 })();

@@ -6,7 +6,7 @@
 add_action( 'init', function () {
 	$alt = 'http://localhost:8081';
 	$neu = untrailingslashit( home_url() );
-	$pfad = untrailingslashit( (string) wp_parse_url( home_url(), PHP_URL_PATH ) ); // z. B. "/gestuet_final" oder ""
+	$pfad = untrailingslashit( (string) wp_parse_url( home_url(), PHP_URL_PATH ) );
 	if ( $alt === $neu && '' === $pfad ) return;
 	ob_start( function ( $html ) use ( $alt, $neu, $pfad ) {
 		$html = str_replace(
@@ -15,7 +15,6 @@ add_action( 'init', function () {
 			$html
 		);
 		if ( '' !== $pfad ) {
-			// Links wie href="/kontakt/" zeigen sonst auf die Wurzel des Servers statt auf den Unterordner.
 			$q = preg_quote( $pfad, '#' );
 			$html = preg_replace( '#\b(href|action)=(["\'])/(?!/)(?!' . substr( $q, 1 ) . '(?:/|\2))#', '$1=$2' . $pfad . '/', $html );
 		}
