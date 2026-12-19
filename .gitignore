@@ -1,0 +1,23 @@
+# Dieses Repo entspricht dem Ordner wp-content der WordPress-Installation.
+# Versioniert wird NUR eigener Code. Alles andere bleibt außen vor.
+
+# Erst alles ignorieren ...
+/*
+
+# ... dann gezielt wieder aufnehmen
+!/.gitignore
+!/README.md
+!/werkzeuge/
+!/mu-plugins/
+!/themes/
+/themes/*
+!/themes/kadence-elstertal/
+
+# Niemals ins Repo
+uploads/
+*.sql
+*.zip
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
