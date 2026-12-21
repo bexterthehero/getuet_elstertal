@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: Reiterferien – freie Plätze einrichten (einmalig)
- * Hinweis: Am 21.12.2026 lokal ausgeführt (als mu-plugin) und danach wieder entfernt. Liegt hier nur zur Dokumentation.
+ * Hinweis: Am 21.12.2026 lokal ausgeführt und wieder entfernt. Abgelöst durch mu-plugins/reiterferien-plaetze.php (Event Tickets wird nicht mehr genutzt). Nur zur Dokumentation.
  * Description: Aktiviert Event Tickets und legt für jede Reiterferien-Woche eine Platz-Anmeldung (RSVP) an. Kapazität = aktuell freie Plätze (von 30). Läuft nur einmal und tut danach nichts mehr. Kann nach der Einrichtung gelöscht werden.
  */
 
