@@ -202,3 +202,26 @@
 	}
 	if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', trenner); else trenner();
 })();
+
+/* Videos und ihre Vorschaubilder erst laden, wenn sie fast im Bild sind (siehe mu-plugins/ge-tempo.php) */
+(function () {
+	var ruhig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	function laden(v) {
+		if (v.dataset.gePoster) { v.poster = v.dataset.gePoster; v.removeAttribute('data-ge-poster'); }
+		if (v.dataset.geSrc && !ruhig) {
+			v.src = v.dataset.geSrc; v.removeAttribute('data-ge-src');
+			v.muted = true; var p = v.play(); if (p && p.catch) p.catch(function () {});
+		}
+	}
+	var videos = document.querySelectorAll('video[data-ge-src], video[data-ge-poster]');
+	if (!('IntersectionObserver' in window)) { videos.forEach(laden); return; }
+	// Alle Videos auf dieser Höhe laden, auch die seitlich herausgeschobenen in der Wischleiste
+	function nahe() {
+		videos.forEach(function (v) {
+			var r = v.getBoundingClientRect();
+			if (r.top < window.innerHeight + 600 && r.bottom > -600) { io.unobserve(v); laden(v); }
+		});
+	}
+	var io = new IntersectionObserver(function (e) { e.forEach(function (x) { if (x.isIntersecting) nahe(); }); }, { rootMargin: '600px 0px' });
+	videos.forEach(function (v) { io.observe(v); });
+})();
