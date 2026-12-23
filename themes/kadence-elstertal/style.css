@@ -1,7 +1,7 @@
 /*
 Theme Name: Kadence Gestüt Elstertal
 Template: kadence
-Version: 2.9.0
+Version: 2.9.1
 Description: Kindthema für das Gestüt Elstertal. Warme Naturtöne, Serifenschrift, große Bilder.
 Text Domain: kadence-elstertal
 */
@@ -463,3 +463,8 @@ hr.wp-block-separator.is-style-schwung { border: 0 !important; height: 110px; wi
 .ge-trenner.ge-an .t3 { animation-delay: .7s; }
 @media (max-width: 767px) { .ge-trenner, hr.wp-block-separator.is-style-schwung { height: 60px; } }
 @media (prefers-reduced-motion: reduce) { .ge-trenner path { animation: none !important; stroke-dashoffset: 0; } }
+
+/* ===== Version 2.9.1: 50px mehr Luft zwischen Inhalt und Fußzeile (alle Seiten) ===== */
+.content-area { padding-bottom: 50px; }
+/* Endet eine Seite mit einem vollbreiten farbigen Abschnitt, keinen hellen Streifen davor erzeugen */
+.content-area:has(.entry-content > .alignfull:last-child:is(.has-background, .wp-block-cover)) { padding-bottom: 0; }
