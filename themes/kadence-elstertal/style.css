@@ -1,7 +1,7 @@
 /*
 Theme Name: Kadence Gestüt Elstertal
 Template: kadence
-Version: 2.9.1
+Version: 2.10.0
 Description: Kindthema für das Gestüt Elstertal. Warme Naturtöne, Serifenschrift, große Bilder.
 Text Domain: kadence-elstertal
 */
@@ -24,6 +24,10 @@ Text Domain: kadence-elstertal
 	--ge-serif: "Cormorant Garamond", "Garamond", Georgia, serif;
 	--ge-sans: "Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
 	--ge-radius: 18px;
+	/* Schatten in drei Lagen: feiner Ring, Kante, weicher Raum. Eine Quelle für alle Karten. */
+	--ge-schatten: 0 0 0 1px rgba(20,33,61,.06), 0 1px 2px -1px rgba(20,33,61,.08), 0 14px 36px -12px rgba(20,33,61,.12);
+	--ge-schatten-hoch: 0 0 0 1px rgba(184,151,90,.4), 0 2px 4px -1px rgba(20,33,61,.08), 0 28px 56px -16px rgba(20,33,61,.2);
+	--ge-bildrand: rgba(0,0,0,.1);
 }
 
 /* ---------- Grundlayout ---------- */
@@ -47,7 +51,7 @@ a { color: var(--ge-gruen); }
 .header-navigation .menu > li > a, .main-navigation .primary-menu-container > ul > li.menu-item > a { font-family: var(--ge-sans); font-size: 15px; font-weight: 450; }
 .header-navigation .menu > li.ge-cta > a, .mobile-navigation li.ge-cta > a {
 	background: var(--ge-gruen); color: #fff !important; border-radius: 40px; padding: .55em 1.2em; margin-left: .5em; }
-.header-navigation .sub-menu { border-radius: 12px; overflow: hidden; box-shadow: 0 12px 40px rgba(0,0,0,.12); }
+.header-navigation .sub-menu { border-radius: 12px; overflow: hidden; box-shadow: var(--ge-schatten); }
 /* Transparente Kopfzeile über dem großen Titelbild der Startseite */
 .transparent-header #masthead, .transparent-header .site-header-row-container-inner { background: transparent; }
 .transparent-header .site-branding .site-title, .transparent-header .header-navigation .menu > li > a { color: #fff; }
@@ -57,7 +61,7 @@ a { color: var(--ge-gruen); }
 	font-family: var(--ge-sans) !important; font-size: 15px !important; font-weight: 500 !important;
 	background: var(--ge-gruen) !important; color: #fff !important; border-radius: 40px !important; padding: .8em 1.5em !important; border: 0 !important;
 	transition: transform .2s ease, background .2s ease; }
-.wp-block-button__link:hover, button[type=submit].ff-btn-submit:hover { background: var(--ge-gold) !important; transform: translateY(-1px); }
+@media (hover: hover) { .wp-block-button__link:hover, button[type=submit].ff-btn-submit:hover { background: var(--ge-gold) !important; transform: translateY(-1px); } }
 .wp-block-button.is-style-outline .wp-block-button__link { background: transparent !important; color: inherit !important; box-shadow: inset 0 0 0 1.5px currentColor; }
 .wp-block-cover .wp-block-button.is-style-outline .wp-block-button__link { color: #fff !important; }
 
@@ -78,7 +82,7 @@ ul.is-style-haken li::before { content: ""; position: absolute; left: 0; top: .3
 	background: #f3ecdc url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' stroke='%23b8975a' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/80% no-repeat; }
 
 /* ---------- Karten (Stil "Karte") ---------- */
-.wp-block-group.is-style-karte { background: var(--ge-bg-hell); border: 1px solid var(--ge-linie); border-radius: var(--ge-radius); padding: clamp(1.5rem, 3vw, 2.5rem) !important; }
+.wp-block-group.is-style-karte { background: var(--ge-bg-hell); border: 1px solid transparent; border-radius: var(--ge-radius); padding: clamp(1.5rem, 3vw, 2.5rem) !important; }
 
 /* Kennzahlen */
 .kennzahl { font-family: var(--ge-serif); font-size: clamp(2.8rem, 5vw, 4rem) !important; line-height: 1 !important; color: var(--ge-text) !important; margin-bottom: .2rem !important; letter-spacing: -0.03em; }
@@ -97,15 +101,8 @@ ul.is-style-haken li::before { content: ""; position: absolute; left: 0; top: .3
 .entry-hero .entry-header.title-align-center { align-items: flex-start; text-align: left; }
 .entry-hero-container-inner .hero-section-overlay { display: none; }
 
-/* ---------- Tabellen ---------- */
-.entry-content .wp-block-table table { border-collapse: collapse; font-family: var(--ge-sans); font-size: 15px; background: var(--ge-bg-hell); border-radius: 12px; overflow: hidden; }
-.entry-content .wp-block-table td, .entry-content .wp-block-table th { border: 0; border-bottom: 1px solid var(--ge-linie); padding: .8em 1em; text-align: left; }
-.entry-content .wp-block-table thead { border: 0; }
-.entry-content .wp-block-table thead th { background: var(--ge-gruen-dunkel); color: #fff; font-weight: 500; }
-.entry-content .wp-block-table tr:last-child td { border-bottom: 0; }
-
 /* Steckbrief Pferde */
-.pferd-steckbrief { background: var(--ge-bg-hell); border-color: var(--ge-linie) !important; border-radius: var(--ge-radius) !important; }
+.pferd-steckbrief { background: var(--ge-bg-hell); border-color: transparent !important; border-radius: 24px !important; }
 .pferd-steckbrief mark { font-family: var(--ge-sans); font-size: 13px; vertical-align: middle; letter-spacing: 0; background: #f3ecdc !important; color: #8a6d35 !important; padding: .3em .8em !important; border-radius: 40px !important; }
 
 /* ---------- Formulare ---------- */
@@ -118,7 +115,7 @@ ul.is-style-haken li::before { content: ""; position: absolute; left: 0; top: .3
 .tribe-events .tribe-events-c-top-bar__datepicker-button, .tribe-common .tribe-common-h3 { font-size: 2rem !important; }
 .tribe-common--breakpoint-medium.tribe-events .tribe-events-l-container { padding-top: 3rem; }
 .tribe-events-calendar-list__event-title-link { color: var(--ge-text) !important; }
-.tribe-common, .tribe-events { --tec-color-accent-primary: #14213d; --tec-color-button-primary: #14213d; --tec-font-family-sans-serif: "Inter", sans-serif; --tec-color-background-events: transparent; }
+.tribe-common, .tribe-events { --tec-color-accent-primary: #14213d; --tec-color-button-primary: #14213d; --tec-font-family-sans-serif: "Jost", sans-serif; --tec-color-background-events: transparent; }
 
 /* ---------- Fußzeile ---------- */
 .site-footer, .site-footer .site-footer-row-container-inner { background: var(--ge-gruen-dunkel) !important; color: #c9cfdc; }
@@ -146,14 +143,14 @@ ul.is-style-haken li::before { content: ""; position: absolute; left: 0; top: .3
 a { color: #8a6d35; }
 .site-footer { border-top: 3px solid var(--ge-gold); }
 .ge-footer-name { color: var(--ge-gold); }
-.wp-block-group.is-style-karte { box-shadow: 0 10px 40px rgba(20,33,61,.06); }
+.wp-block-group.is-style-karte, .pferd-steckbrief { box-shadow: var(--ge-schatten); }
 .kennzahl { color: var(--ge-gold) !important; }
 .wp-block-separator { border-color: var(--ge-linie) !important; }
 .entry-hero-container-inner { background: #f8f6f1 !important; border-bottom: 1px solid var(--ge-linie); }
 .wp-block-button.is-style-gold .wp-block-button__link { background: var(--ge-gold) !important; }
 .wp-block-cover .wp-block-button:not(.is-style-outline) .wp-block-button__link { background: var(--ge-gold) !important; }
-.wp-block-cover .wp-block-button:not(.is-style-outline) .wp-block-button__link:hover { background: #fff !important; color: var(--ge-text) !important; }
-.header-navigation .menu > li.ge-cta > a:hover { background: var(--ge-gold); }
+@media (hover: hover) { .wp-block-cover .wp-block-button:not(.is-style-outline) .wp-block-button__link:hover { background: #fff !important; color: var(--ge-text) !important; } }
+@media (hover: hover) { .header-navigation .menu > li.ge-cta > a:hover { background: var(--ge-gold); } }
 .transparent-header #masthead .header-navigation li.ge-cta > a { background: var(--ge-gold) !important; }
 /* Logo */
 .site-branding .custom-logo { border-radius: 50%; box-shadow: 0 4px 18px rgba(20,33,61,.18); }
@@ -182,14 +179,14 @@ a { color: #8a6d35; }
 /* Bilder: sanfter Zoom beim Darüberfahren */
 .entry-content .wp-block-image { overflow: hidden; border-radius: var(--ge-radius); }
 .entry-content .wp-block-image img { transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
-.entry-content .wp-block-image:hover img { transform: scale(1.05); }
+@media (hover: hover) { .entry-content .wp-block-image:hover img { transform: scale(1.05); } }
 
 /* Karten und Buttons */
 .wp-block-group.is-style-karte, .pferd-steckbrief { transition: transform .5s ease, box-shadow .5s ease; }
-.wp-block-group.is-style-karte:hover, .pferd-steckbrief:hover { transform: translateY(-4px); box-shadow: 0 22px 50px rgba(20,33,61,.12); }
+@media (hover: hover) { .wp-block-group.is-style-karte:hover, .pferd-steckbrief:hover { transform: translateY(-3px); box-shadow: var(--ge-schatten-hoch); } }
 .wp-block-button__link { position: relative; }
 .wp-block-button__link::after { content: "→"; display: inline-block; margin-left: .5em; transition: transform .3s ease; }
-.wp-block-button__link:hover::after { transform: translateX(4px); }
+@media (hover: hover) { .wp-block-button__link:hover::after { transform: translateX(4px); } }
 
 /* Haken-Liste: Haken erscheinen nacheinander */
 .ge-js .ge-reveal ul.is-style-haken li, .ge-js ul.is-style-haken.ge-reveal li { opacity: 0; transform: translateX(-12px); transition: opacity .6s ease, transform .6s ease; }
@@ -264,7 +261,7 @@ body:not(.ge-js) .ge-thema { background: var(--ge-thema-farbe); }
 .ge-thema-bild { border-radius: 24px; overflow: hidden; max-width: 1180px !important; margin-left: auto !important; margin-right: auto !important; }
 .ge-thema-bild img { width: 100%; aspect-ratio: 21 / 9; object-fit: cover; transform: scale(1.12); transition: transform 1.6s cubic-bezier(.2,.7,.2,1) !important; }
 .ge-thema-bild.ge-sichtbar img { transform: scale(1); }
-.ge-thema-bild:hover img { transform: scale(1.03); }
+@media (hover: hover) { .ge-thema-bild:hover img { transform: scale(1.03); } }
 /* Dunkle Phase: Schrift wird hell, solange der dunkelblaue Abschnitt im Mittelpunkt steht */
 body.ge-dunkel .ge-thema h2, body.ge-dunkel .ge-thema p:not(.ueberzeile), body.ge-dunkel .ge-thema li { color: #fff !important; }
 body.ge-dunkel .ge-thema .ueberzeile { color: #d8bd85 !important; }
@@ -327,8 +324,8 @@ ul.ge-zeitleiste li:nth-child(4) { transition-delay: .8s; } ul.ge-zeitleiste li:
 @keyframes ge-auf { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 
 /* Reitausbildung: Stufen-Karten */
-.ge-stufe { background: rgba(255,255,255,.65); border: 1px solid rgba(20,33,61,.08); border-radius: 22px; padding: 2.4rem 2rem !important; height: 100%; transition: transform .5s ease, box-shadow .5s ease, background .5s ease; backdrop-filter: blur(6px); }
-.ge-stufe:hover { transform: translateY(-8px); background: #fff; box-shadow: 0 30px 60px rgba(20,33,61,.12); }
+.ge-stufe { background: rgba(255,255,255,.65); border: 1px solid transparent; box-shadow: var(--ge-schatten); border-radius: 22px; padding: 2.4rem 2rem !important; height: 100%; transition: transform .5s ease, box-shadow .5s ease, background .5s ease; backdrop-filter: blur(6px); }
+@media (hover: hover) { .ge-stufe:hover { transform: translateY(-6px); background: #fff; box-shadow: var(--ge-schatten-hoch); } }
 .ge-stufe-zahl { font-family: var(--ge-serif) !important; font-style: italic; font-size: 4.5rem !important; line-height: 1 !important; color: var(--ge-gold) !important; margin-bottom: .5rem !important; }
 .wp-block-columns:has(> .wp-block-column > .ge-stufe) > .wp-block-column:nth-child(2) { margin-top: 3rem; }
 .wp-block-columns:has(> .wp-block-column > .ge-stufe) > .wp-block-column:nth-child(3) { margin-top: 6rem; }
@@ -468,3 +465,105 @@ hr.wp-block-separator.is-style-schwung { border: 0 !important; height: 110px; wi
 .content-area { padding-bottom: 50px; }
 /* Endet eine Seite mit einem vollbreiten farbigen Abschnitt, keinen hellen Streifen davor erzeugen */
 .content-area:has(.entry-content > .alignfull:last-child:is(.has-background, .wp-block-cover)) { padding-bottom: 0; }
+
+/* ===== Version 2.10: Tabellen ===== */
+/* Gilt für jeden Tabellen-Block: Kopfzeile dunkelblau mit Goldlinie, erste Spalte in Serifenschrift, Preis rechts. */
+.entry-content .wp-block-table { overflow: visible; margin-bottom: 1.75rem; }
+.entry-content .wp-block-table table { width: 100%; border: 1px solid transparent; border-collapse: separate; border-spacing: 0; background: #fff; border-radius: var(--ge-radius); overflow: hidden; box-shadow: var(--ge-schatten); font-family: var(--ge-sans); font-size: 16px; line-height: 1.45; font-variant-numeric: lining-nums tabular-nums; }
+.entry-content .wp-block-table :is(td, th) { border: 0; padding: 1.05rem clamp(1rem, 2.2vw, 1.75rem); text-align: left; vertical-align: middle; color: var(--ge-text); }
+.entry-content .wp-block-table td { border-top: 1px solid var(--ge-linie); }
+.entry-content .wp-block-table tbody:first-of-type tr:first-child td { border-top: 0; }
+.entry-content .wp-block-table thead { border: 0; }
+.entry-content .wp-block-table thead th { background: var(--ge-gruen-dunkel); border-bottom: 2px solid var(--ge-gold); color: #f1e6cd; font-size: 13px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; padding-block: .95rem; }
+.entry-content .wp-block-table thead + tbody td:first-child { font-family: var(--ge-serif); font-size: 1.4rem; font-weight: 600; line-height: 1.2; }
+.entry-content .wp-block-table thead + tbody td:last-child:not(:first-child) { font-weight: 500; }
+.entry-content .wp-block-table thead :is(th, td):last-child:not(:first-child), .entry-content .wp-block-table thead + tbody td:last-child:not(:first-child) { text-align: right; }
+.entry-content .wp-block-table tbody tr { transition: background-color .2s ease; }
+@media (hover: hover) { .entry-content .wp-block-table thead ~ tbody tr:hover td { background: #fbf8f1; } }
+
+/* Zwei Spalten nicht über die ganze Seite ziehen, sonst verliert das Auge die Zeile */
+.entry-content .wp-block-table table:not(:has(td:nth-child(3))) { max-width: 46rem; }
+
+/* Steckbrief-Tabellen der Pferde: ruhige Liste ohne eigenen Kasten */
+.entry-content .pferd-steckbrief .wp-block-table table { background: none; box-shadow: none; border: 0; border-radius: 0; }
+.entry-content .pferd-steckbrief .wp-block-table td { padding: .7rem 0; }
+.entry-content .pferd-steckbrief .wp-block-table td:first-child { width: 38%; padding-right: 1rem; color: var(--ge-text-2); }
+.entry-content .pferd-steckbrief .wp-block-table td:last-child { font-weight: 500; }
+
+/* Termine der Reiterferien: nach Ferien gruppiert, freie Plätze als Plakette */
+.entry-content .ge-reiterferien-termine tbody th { background: #f3ecdc; border-top: 1px solid var(--ge-linie); padding-block: .7rem; font-family: var(--ge-serif); font-size: 1.5rem; font-style: italic; font-weight: 600; line-height: 1.2; }
+.entry-content .ge-reiterferien-termine thead + tbody th { border-top: 0; }
+.entry-content .ge-reiterferien-termine thead ~ tbody td:first-child { font-family: var(--ge-sans); font-size: 1.05rem; font-weight: 500; }
+.entry-content .ge-reiterferien-termine tbody td:last-child { text-align: right; }
+.entry-content .ge-reiterferien-termine td { white-space: nowrap; }
+.ge-plaetze { display: inline-flex; align-items: center; gap: .5em; padding: .3em .85em .3em .7em; border-radius: 40px; background: #f3ecdc; color: #6b5223; font-size: 15px; font-weight: 500; }
+.ge-plaetze::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--ge-gold); }
+.ge-plaetze-wenig { background: var(--ge-gruen); color: #fff; }
+.ge-plaetze-voll { background: #eceef2; color: #4a5266; }
+.ge-plaetze-voll::before { background: none; box-shadow: inset 0 0 0 1.5px currentColor; }
+.entry-content .ge-reiterferien-termine .ge-woche-voll td:not(:last-child) { color: #6a7182; }
+
+@media (max-width: 600px) {
+	/* Ab drei Spalten wird aus jeder Zeile ein kleiner Eintrag, damit nichts abgeschnitten wird */
+	.entry-content .wp-block-table table:has(td:nth-child(3)) { display: block; }
+	.entry-content .wp-block-table table:has(td:nth-child(3)) tbody { display: block; }
+	.entry-content .wp-block-table table:has(td:nth-child(3)) thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+	.entry-content .wp-block-table table:has(td:nth-child(3)) tr:has(td) { display: block; padding: 1rem 1.15rem; border-top: 1px solid var(--ge-linie); }
+	.entry-content .wp-block-table table:has(td:nth-child(3)) tbody:first-of-type tr:first-child { border-top: 0; }
+	.entry-content .wp-block-table table:has(td:nth-child(3)) td { display: block; padding: 0; border: 0; text-align: left !important; overflow-wrap: anywhere; }
+	.entry-content .wp-block-table table:has(td:nth-child(3)) td + td { margin-top: .25rem; }
+	/* Termine: Woche und Preis links, freie Plätze rechts */
+	.entry-content .ge-reiterferien-termine tbody tr:has(th), .entry-content .ge-reiterferien-termine tbody th { display: block; }
+	.entry-content .ge-reiterferien-termine tbody th { padding: .65rem 1.15rem; }
+	.entry-content .ge-reiterferien-termine table tr:has(td) { display: grid !important; grid-template-columns: 1fr auto; align-items: center; column-gap: .5rem; padding: .85rem 1.15rem !important; }
+	.entry-content .ge-reiterferien-termine tr:has(th) + tr { border-top: 0 !important; }
+	.entry-content .ge-reiterferien-termine td:nth-child(2) { grid-area: 2 / 1; margin-top: .1rem !important; color: var(--ge-text-2); }
+	.entry-content .ge-reiterferien-termine td:nth-child(3) { grid-area: 1 / 2 / 3 / 3; margin-top: 0 !important; }
+	.entry-content .ge-reiterferien-termine thead ~ tbody td:first-child { font-size: 1rem; }
+	.ge-plaetze-nur { display: none; }
+}
+@media (max-width: 380px) {
+	/* Sehr schmale Handys: Plakette neben den Preis, Woche darüber */
+	.entry-content .ge-reiterferien-termine td:first-child { grid-area: 1 / 1 / 2 / 3; }
+	.entry-content .ge-reiterferien-termine td:nth-child(3) { grid-area: 2 / 2; }
+}
+
+/* ===== Version 2.10: Feinschliff ===== */
+/* Feiner, neutraler Rand auf Fotos und Videos: helle Himmel laufen nicht mehr in den weißen Hintergrund */
+.entry-content .wp-block-image:not(:has(figcaption)) { position: relative; }
+.entry-content .wp-block-image:not(:has(figcaption))::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--ge-bildrand); pointer-events: none; }
+.ge-fotogalerie.wp-block-gallery.has-nested-images figure.wp-block-image { border-radius: 14px; }
+.ge-reels video { outline: 1px solid var(--ge-bildrand); outline-offset: -1px; }
+/* Ineinanderliegende Rundungen: innen = außen minus Rahmen */
+.entry-content .ge-collage-klein img { border-radius: 12px; }
+.entry-content .pferd-steckbrief .wp-block-image, .entry-content .pferd-steckbrief .wp-block-image img { border-radius: 12px; }
+
+/* Farbige Kästen im Inhalt (z. B. „Termine und Buchung“) */
+.entry-content > .wp-block-group.has-background:not(.alignfull) { border-radius: 24px; }
+@media (max-width: 600px) { .entry-content > .wp-block-group.has-background:not(.alignfull) { padding-left: 1rem !important; padding-right: 1rem !important; } }
+
+/* Buttons: Pfeilseite optisch ausgleichen, spürbarer Druck, sichtbarer Fokus für die Tastatur */
+.wp-block-button__link { padding-right: calc(1.9em - 2px) !important; -webkit-tap-highlight-color: transparent; }
+button[type=submit].ff-btn-submit { font-size: 13px !important; letter-spacing: .06em; text-transform: uppercase; padding: 1.05em 1.9em !important; }
+.wp-block-button__link:active, button[type=submit].ff-btn-submit:active { transform: scale(.98); }
+:is(a, button, summary, input, select, textarea):focus-visible { outline: 2px solid var(--ge-gold); outline-offset: 3px; }
+@media (hover: hover) {
+	.wp-block-button:not(.is-style-outline) .wp-block-button__link:hover, button[type=submit].ff-btn-submit:hover { box-shadow: 0 10px 22px -8px rgba(20,33,61,.4); }
+	.wp-block-button.is-style-outline .wp-block-button__link:hover { background: var(--ge-gold) !important; color: #fff !important; box-shadow: none; }
+	.ge-faq summary:hover { color: #8a6d35; }
+}
+/* Kontakt-Knopf im Menü: Text mittig */
+.header-navigation .header-menu-container > ul > li.ge-cta > a { padding: .55em 1.35em; text-align: center; }
+
+/* Formularfelder: Rand deutlich genug erkennbar */
+.fluentform .ff-el-form-control { border-color: #a08d66; }
+.fluentform .ff-el-tooltip svg { fill: var(--ge-gold); }
+
+/* Titelbild: Überzeile hält Abstand zur Kopfzeile, auch bei dreizeiligen Überschriften */
+.wp-block-cover.is-style-bogen { padding-top: 112px !important; }
+
+/* „Bewegung reduzieren“ im Betriebssystem: Bilder mit Wischeffekt sofort zeigen, sonst bleiben sie unsichtbar */
+@media (prefers-reduced-motion: reduce) {
+	.ge-js .ge-wisch { clip-path: none; }
+	.ge-js .ge-wisch img { transform: none; }
+}

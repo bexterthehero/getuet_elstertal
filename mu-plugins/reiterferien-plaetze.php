@@ -598,17 +598,48 @@ add_action( 'wp_loaded', function () {
  * Tabelle aller Wochen und Hinweis auf den Termin-Seiten
  * ===================================================================== */
 
+/** Freie Plätze als farbige Plakette. Bis fünf Plätze wird sie dunkelblau hervorgehoben. */
+function ge_rf_plakette( $frei ) {
+	if ( null === $frei ) {
+		return '<span class="ge-plaetze">auf Anfrage</span>';
+	}
+	if ( 0 === $frei ) {
+		return '<span class="ge-plaetze ge-plaetze-voll">ausgebucht</span>';
+	}
+	return sprintf( '<span class="ge-plaetze%s">%s%d %s</span>', $frei <= 5 ? ' ge-plaetze-wenig' : '', $frei <= 5 ? '<span class="ge-plaetze-nur">nur noch </span>' : '', $frei, 1 === $frei ? 'Platz' : 'Plätze' );
+}
+
 add_shortcode( 'reiterferien_termine', function () {
 	$wochen = ge_rf_wochen();
 	if ( ! $wochen ) {
 		return '<p>Die nächsten Termine werden gerade geplant.</p>';
 	}
-	$zeilen = '';
+	// Aufeinanderfolgende Wochen derselben Ferien unter einer Zwischenzeile sammeln.
+	$gruppen = [];
 	foreach ( $wochen as $w ) {
-		$plaetze = null === $w['frei'] ? 'auf Anfrage' : ( 0 === $w['frei'] ? '<strong>ausgebucht</strong>' : '<strong>' . $w['frei'] . '</strong> ' . ( 1 === $w['frei'] ? 'Platz' : 'Plätze' ) );
-		$zeilen .= sprintf( '<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>', esc_html( $w['ferien'] ), esc_html( $w['datum'] ), esc_html( $w['preis'] ), $plaetze );
+		$letzte = array_key_last( $gruppen );
+		if ( null === $letzte || $gruppen[ $letzte ]['ferien'] !== $w['ferien'] ) {
+			$gruppen[] = [ 'ferien' => $w['ferien'], 'wochen' => [] ];
+			$letzte    = array_key_last( $gruppen );
+		}
+		$gruppen[ $letzte ]['wochen'][] = $w;
 	}
-	return '<figure class="wp-block-table ge-reiterferien-termine"><table><thead><tr><th>Ferien</th><th>Woche</th><th>Preis</th><th>Freie Plätze</th></tr></thead><tbody>' . $zeilen . '</tbody></table></figure>';
+	// Die role-Angaben halten die Tabelle für Vorleseprogramme lesbar, wenn das CSS sie am Handy umordnet.
+	$koerper = '';
+	foreach ( $gruppen as $g ) {
+		$koerper .= '<tbody role="rowgroup"><tr role="row"><th role="rowheader" scope="rowgroup" colspan="3">' . esc_html( $g['ferien'] ) . '</th></tr>';
+		foreach ( $g['wochen'] as $w ) {
+			$koerper .= sprintf(
+				'<tr role="row"%s><td role="cell">%s</td><td role="cell">%s</td><td role="cell">%s</td></tr>',
+				0 === $w['frei'] ? ' class="ge-woche-voll"' : '',
+				esc_html( $w['datum'] ),
+				esc_html( $w['preis'] ),
+				ge_rf_plakette( $w['frei'] )
+			);
+		}
+		$koerper .= '</tbody>';
+	}
+	return '<figure class="wp-block-table ge-reiterferien-termine"><table role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Woche</th><th role="columnheader" scope="col">Preis pro Kind</th><th role="columnheader" scope="col">Freie Plätze</th></tr></thead>' . $koerper . '</table></figure>';
 } );
 
 add_filter( 'the_content', function ( $inhalt ) {
